@@ -1,9 +1,10 @@
 {
-  "round": 0,
+  "round": 1,
   "proved": false,
   "active": {
     "round": 1,
     "depth": 7,
     "width": 64
-  }
+  },
+  "status": "timeout"
 }
