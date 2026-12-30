@@ -6,6 +6,9 @@ on:
   push:
     paths:
       - '.github/workflows/search.yml'
+      - 'lean-toolchain'
+      - 'lakefile.toml'
+      - 'scripts/search.py'
 permissions:
   contents: write
 concurrency:
@@ -16,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           ref: main
       - name: Install Elan
