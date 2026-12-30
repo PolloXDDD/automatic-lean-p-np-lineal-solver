@@ -2,9 +2,9 @@
   "round": 20,
   "proved": false,
   "active": {
-    "round": 20,
-    "depth": 26,
-    "width": 1280
+    "round": 21,
+    "depth": 27,
+    "width": 1344
   },
   "status": "timeout"
 }
