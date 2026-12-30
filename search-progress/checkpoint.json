@@ -1,0 +1,9 @@
+{
+  "round": 0,
+  "proved": false,
+  "active": {
+    "round": 1,
+    "depth": 7,
+    "width": 64
+  }
+}
