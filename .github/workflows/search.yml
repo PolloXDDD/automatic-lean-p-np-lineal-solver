@@ -19,12 +19,17 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
-      - uses: leanprover/lean-action@v1
-        with:
-          auto-config: false
-          build: false
-      - run: lake update && lake exe cache get
-      - run: |
+      - name: Install Elan
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Initialize Lean and Mathlib
+        run: |
+          lake update
+          lake exe cache get
+          lake env lean --version
+      - name: Persistent search
+        run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           python3 scripts/search.py
