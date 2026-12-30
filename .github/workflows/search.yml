@@ -1,0 +1,30 @@
+name: MUMUP persistent search
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 * * * *'
+  push:
+    paths:
+      - '.github/workflows/search.yml'
+permissions:
+  contents: write
+concurrency:
+  group: mumup-search
+  cancel-in-progress: false
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: false
+      - run: lake update && lake exe cache get
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python3 scripts/search.py
